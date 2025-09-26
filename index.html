@@ -16,7 +16,7 @@
             background: #000;
             color: #00ff00;
             min-height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
             position: relative;
         }
         
@@ -52,13 +52,13 @@
         }
         
         .container {
-            max-width: 800px;
-            width: 100%;
+            width: 95%;
+            max-width: 500px;
             background: rgba(0, 20, 0, 0.9);
-            border-radius: 5px;
-            padding: 30px;
-            margin: 50px auto;
-            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
             border: 1px solid #00ff00;
             position: relative;
             z-index: 10;
@@ -67,11 +67,12 @@
         .glitch-text {
             position: relative;
             color: #ff0000;
-            font-size: 2.5rem;
+            font-size: 1.8rem;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             text-shadow: 0 0 10px #ff0000;
             animation: glitch 2s infinite;
+            line-height: 1.2;
         }
         
         .glitch-text::before, .glitch-text::after {
@@ -96,46 +97,50 @@
         }
         
         p {
-            margin-bottom: 25px;
-            line-height: 1.6;
-            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-size: 1rem;
         }
         
         .warning {
             color: #ff0000;
             font-weight: bold;
             background: rgba(255, 0, 0, 0.1);
-            padding: 15px;
+            padding: 12px;
             border-radius: 5px;
             border-left: 4px solid #ff0000;
-            margin: 20px 0;
+            margin: 15px 0;
             text-transform: uppercase;
             animation: blink 1s infinite;
+            font-size: 0.9rem;
         }
         
         .link-container {
-            margin: 30px 0;
+            margin: 25px 0;
+            text-align: center;
         }
         
         .monitor-link {
             display: inline-block;
             background: linear-gradient(to right, #ff0000, #800000);
             color: white;
-            padding: 15px 30px;
+            padding: 15px 25px;
             border-radius: 5px;
             text-decoration: none;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
             border: 1px solid #ff0000;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
+            width: 100%;
+            max-width: 300px;
         }
         
         .monitor-link:hover {
             background: linear-gradient(to right, #800000, #ff0000);
-            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
             transform: scale(1.05);
         }
         
@@ -152,17 +157,18 @@
             justify-content: center;
             flex-direction: column;
             animation: fadeIn 0.5s;
+            padding: 15px;
         }
         
         .alert-content {
             background: #000;
             border: 3px solid #ff0000;
             border-radius: 10px;
-            padding: 30px;
-            max-width: 600px;
-            width: 90%;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
             text-align: center;
-            box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
             animation: pulse 2s infinite, shake 0.5s infinite;
             position: relative;
             overflow: hidden;
@@ -187,17 +193,18 @@
         
         .alert-title {
             color: #ff0000;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
             text-transform: uppercase;
             text-shadow: 0 0 10px #ff0000;
             animation: blink 0.5s infinite;
+            line-height: 1.2;
         }
         
         .alert-message {
-            font-size: 1.5rem;
-            margin-bottom: 25px;
-            line-height: 1.5;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
             color: #00ff00;
             text-transform: uppercase;
         }
@@ -206,14 +213,16 @@
             background: #ff0000;
             color: white;
             border: none;
-            padding: 15px 30px;
+            padding: 12px 25px;
             border-radius: 5px;
-            font-size: 1.2rem;
+            font-size: 1rem;
             cursor: not-allowed;
             transition: background 0.3s;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             opacity: 0.5;
+            width: 100%;
+            max-width: 250px;
         }
         
         .close-btn.enabled {
@@ -229,21 +238,21 @@
         .scanning-animation {
             display: flex;
             justify-content: center;
-            margin: 20px 0;
+            margin: 15px 0;
         }
         
         .scan-bar {
             width: 100%;
-            height: 4px;
+            height: 3px;
             background: linear-gradient(to right, transparent, #ff0000, transparent);
             animation: scan 2s linear infinite;
         }
         
         .camera-feed {
-            width: 250px;
-            height: 180px;
+            width: 200px;
+            height: 150px;
             background: #000;
-            margin: 20px auto;
+            margin: 15px auto;
             border: 2px solid #ff0000;
             border-radius: 5px;
             position: relative;
@@ -252,14 +261,14 @@
         
         .camera-light {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 15px;
-            height: 15px;
+            top: 8px;
+            right: 8px;
+            width: 12px;
+            height: 12px;
             background: #ff0000;
             border-radius: 50%;
             animation: blink 0.3s infinite;
-            box-shadow: 0 0 10px #ff0000;
+            box-shadow: 0 0 8px #ff0000;
         }
         
         .camera-feed-content {
@@ -290,26 +299,27 @@
             background: #000;
             border: 1px solid #ff0000;
             border-radius: 5px;
-            padding: 10px;
-            margin: 20px 0;
+            padding: 8px;
+            margin: 15px 0;
             font-family: monospace;
             text-align: left;
-            height: 120px;
+            height: 100px;
             overflow: hidden;
             position: relative;
+            font-size: 0.8rem;
         }
         
         .data-line {
             color: #ff0000;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             animation: dataFlow 10s linear infinite;
         }
         
         .countdown {
-            font-size: 5rem;
+            font-size: 3rem;
             color: #ff0000;
-            text-shadow: 0 0 20px #ff0000;
-            margin: 20px 0;
+            text-shadow: 0 0 15px #ff0000;
+            margin: 15px 0;
             animation: blink 1s infinite;
         }
         
@@ -331,14 +341,80 @@
             transform: translate(-50%, -50%);
             background: #000;
             border: 2px solid #ff0000;
-            padding: 20px;
+            padding: 15px;
             z-index: 100001;
             display: none;
-            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
             text-align: center;
             animation: shake 0.5s infinite;
+            width: 90%;
+            max-width: 300px;
         }
         
+        /* NEW: Hacking Pop-up Notifications */
+        .hack-popup {
+            position: fixed;
+            background: #000;
+            border: 2px solid #00ff00;
+            border-left: 5px solid #00ff00;
+            padding: 10px 15px;
+            z-index: 100002;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+            border-radius: 5px;
+            font-size: 0.8rem;
+            max-width: 250px;
+            animation: slideIn 0.5s forwards;
+        }
+        
+        .hack-success {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+        
+        .hack-warning {
+            border-color: #ffff00;
+            background: rgba(255, 255, 0, 0.1);
+        }
+        
+        .hack-error {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+        }
+        
+        .warning-signs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .warning-sign {
+            background: #220000;
+            border: 1px solid #ff0000;
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+            animation: blink 2s infinite;
+            font-size: 0.8rem;
+        }
+        
+        .warning-sign i {
+            font-size: 1.5rem;
+            color: #ff0000;
+            margin-bottom: 3px;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #006600;
+            text-align: center;
+            padding: 0 10px;
+        }
+
         @keyframes scan {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(100%); }
@@ -350,9 +426,9 @@
         }
         
         @keyframes pulse {
-            0% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); }
-            50% { box-shadow: 0 0 50px rgba(255, 0, 0, 0.9); }
-            100% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); }
+            0% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.9); }
+            100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
         }
         
         @keyframes blink {
@@ -361,30 +437,30 @@
         }
         
         @keyframes dataFlow {
-            0% { transform: translateY(120px); }
-            100% { transform: translateY(-120px); }
+            0% { transform: translateY(100px); }
+            100% { transform: translateY(-100px); }
         }
         
         @keyframes shake {
             0% { transform: translate(1px, 1px) rotate(0deg); }
-            10% { transform: translate(-1px, -2px) rotate(-1deg); }
-            20% { transform: translate(-3px, 0px) rotate(1deg); }
-            30% { transform: translate(3px, 2px) rotate(0deg); }
+            10% { transform: translate(-1px, -1px) rotate(-1deg); }
+            20% { transform: translate(-2px, 0px) rotate(1deg); }
+            30% { transform: translate(2px, 1px) rotate(0deg); }
             40% { transform: translate(1px, -1px) rotate(1deg); }
-            50% { transform: translate(-1px, 2px) rotate(-1deg); }
-            60% { transform: translate(-3px, 1px) rotate(0deg); }
-            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            50% { transform: translate(-1px, 1px) rotate(-1deg); }
+            60% { transform: translate(-2px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
             80% { transform: translate(-1px, -1px) rotate(1deg); }
-            90% { transform: translate(1px, 2px) rotate(0deg); }
-            100% { transform: translate(1px, -2px) rotate(-1deg); }
+            90% { transform: translate(1px, 1px) rotate(0deg); }
+            100% { transform: translate(1px, -1px) rotate(-1deg); }
         }
         
         @keyframes glitch {
             0% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
             100% { transform: translate(0); }
         }
         
@@ -399,7 +475,7 @@
         @keyframes glitch-bottom {
             0% { transform: translate(0); color: #ff0000; }
             10% { transform: translate(-1px, -1px); color: #0000ff; }
-            20% { transform: translate(1px, 2px); color: #00ff00; }
+            20% { transform: translate(1px, 1px); color: #00ff00; }
             30% { transform: translate(0); color: #ff0000; }
             100% { transform: translate(0); color: #ff0000; }
         }
@@ -409,36 +485,43 @@
             100% { background-position: 0 100px; }
         }
         
-        .footer {
-            margin-top: 30px;
-            font-size: 0.9rem;
-            color: #006600;
-            text-align: center;
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
         
-        .warning-signs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin: 20px 0;
-        }
-        
-        .warning-sign {
-            background: #220000;
-            border: 1px solid #ff0000;
-            padding: 10px;
-            border-radius: 5px;
-            text-align: center;
-            flex: 1;
-            min-width: 120px;
-            animation: blink 2s infinite;
-        }
-        
-        .warning-sign i {
-            font-size: 2rem;
-            color: #ff0000;
-            margin-bottom: 5px;
+        /* Mobile-specific adjustments */
+        @media (max-width: 480px) {
+            .glitch-text {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+                margin: 10px auto;
+            }
+            
+            .monitor-link {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+            
+            .alert-title {
+                font-size: 1.5rem;
+            }
+            
+            .alert-message {
+                font-size: 1rem;
+            }
+            
+            .camera-feed {
+                width: 180px;
+                height: 135px;
+            }
+            
+            .countdown {
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
@@ -447,7 +530,7 @@
     <div class="blood-effect" id="bloodEffect"></div>
     
     <div class="container">
-        <h1 class="glitch-text" data-text="⚠️ SECURITY VERIFICATION PORTAL ⚠️">⚠️ SECURITY VERIFICATION PORTAL ⚠️</h1>
+        <h1 class="glitch-text" data-text="⚠️ SECURITY VERIFICATION ⚠️">⚠️ SECURITY VERIFICATION ⚠️</h1>
         <p>Welcome to the network security verification system. This portal helps ensure your connection is secure and protected from potential threats.</p>
         
         <div class="warning">
@@ -474,7 +557,7 @@
         </div>
         
         <div class="link-container">
-            <a href="https://tinyurl.com/mvc548n9" class="monitor-link" id="monitorLink">RUN SECURITY SCAN NOW</a>
+            <a href="#" class="monitor-link" id="monitorLink">RUN SECURITY SCAN NOW</a>
         </div>
         
         <p class="warning">WARNING: Failure to verify your device may result in permanent network disconnection and data loss.</p>
@@ -530,6 +613,7 @@
     <script>
         let countdownValue = 10;
         let canClose = false;
+        let hackInterval;
         
         document.getElementById('monitorLink').addEventListener('click', function(e) {
             e.preventDefault();
@@ -544,6 +628,9 @@
             // Show the alert box
             document.getElementById('alertBox').style.display = 'flex';
             
+            // Start hacking pop-ups
+            startHackingPopups();
+            
             // Start countdown
             const countdownElement = document.getElementById('countdown');
             const countdownInterval = setInterval(() => {
@@ -556,6 +643,8 @@
                     document.getElementById('closeBtn').textContent = "ACKNOWLEDGE WARNING";
                     document.getElementById('closeBtn').classList.add('enabled');
                     canClose = true;
+                    // Stop hacking popups when countdown finishes
+                    clearInterval(hackInterval);
                 }
             }, 1000);
             
@@ -583,7 +672,7 @@
                 }
             });
             
-            // Try to prevent tab switching (limited effectiveness in browsers)
+            // Try to prevent tab switching
             document.addEventListener('visibilitychange', function() {
                 if (document.hidden) {
                     document.title = "ALERT: DEVICE COMPROMISED - RETURN IMMEDIATELY";
@@ -609,26 +698,57 @@
                 
                 alarmOscillator.start(audioContext.currentTime);
                 alarmOscillator.stop(audioContext.currentTime + 0.5);
-                
-                // Continuous background sound
-                setTimeout(() => {
-                    const backgroundOscillator = audioContext.createOscillator();
-                    const backgroundGain = audioContext.createGain();
-                    backgroundOscillator.connect(backgroundGain);
-                    backgroundGain.connect(audioContext.destination);
-                    
-                    backgroundOscillator.frequency.setValueAtTime(120, audioContext.currentTime);
-                    backgroundOscillator.type = 'square';
-                    
-                    backgroundGain.gain.setValueAtTime(0.1, audioContext.currentTime);
-                    
-                    backgroundOscillator.start(audioContext.currentTime);
-                    backgroundOscillator.stop(audioContext.currentTime + 10);
-                }, 600);
             } catch (error) {
                 // Audio not supported
             }
         });
+        
+        // NEW: Function to create hacking pop-up notifications
+        function startHackingPopups() {
+            const hackMessages = [
+                {text: "✓ Facebook account HACKED", type: "success"},
+                {text: "✓ Gmail access GRANTED", type: "success"},
+                {text: "✓ Banking info EXTRACTED", type: "success"},
+                {text: "✓ Location TRACKING active", type: "warning"},
+                {text: "✓ Photos DOWNLOADED", type: "success"},
+                {text: "✓ Contacts SYNCED", type: "success"},
+                {text: "! Camera feed INTERCEPTED", type: "warning"},
+                {text: "✓ Messages ARCHIVED", type: "success"},
+                {text: "! Microphone ACTIVATED", type: "warning"},
+                {text: "✓ Passwords DECRYPTED", type: "success"},
+                {text: "X Firewall BYPASSED", type: "error"},
+                {text: "✓ Social media LOGS captured", type: "success"}
+            ];
+            
+            let messageIndex = 0;
+            
+            hackInterval = setInterval(() => {
+                if (messageIndex < hackMessages.length) {
+                    createHackPopup(hackMessages[messageIndex]);
+                    messageIndex++;
+                }
+            }, 1500);
+        }
+        
+        function createHackPopup(message) {
+            const popup = document.createElement('div');
+            popup.className = `hack-popup hack-${message.type}`;
+            popup.textContent = message.text;
+            
+            // Random position for mobile screens
+            const top = Math.random() * 60 + 10; // 10% to 70% from top
+            const left = Math.random() * 20 + 5; // 5% to 25% from left
+            
+            popup.style.top = `${top}%`;
+            popup.style.left = `${left}%`;
+            
+            document.body.appendChild(popup);
+            
+            // Remove popup after 3 seconds
+            setTimeout(() => {
+                popup.remove();
+            }, 3000);
+        }
         
         document.getElementById('closeBtn').addEventListener('click', function() {
             if (canClose) {
@@ -637,6 +757,9 @@
                 document.getElementById('warningOverlay').style.display = 'none';
                 document.getElementById('bloodEffect').style.display = 'none';
                 document.body.style.animation = 'none';
+                
+                // Stop hacking popups
+                clearInterval(hackInterval);
                 
                 // Remove event listeners
                 document.removeEventListener('contextmenu', preventDefault);
