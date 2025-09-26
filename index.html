@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM ALERT: SECURITY BREACH DETECTED</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: #000;
+            color: #00ff00;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .warning-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 0, 0.1),
+                rgba(255, 0, 0, 0.1) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            z-index: 10000;
+            pointer-events: none;
+            display: none;
+        }
+        
+        .blood-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20 Q80,40 60,60 T20,100 Q5,80 20,60 T20,20" fill="rgba(255,0,0,0.03)"/></svg>');
+            z-index: 9999;
+            pointer-events: none;
+            display: none;
+            animation: bloodDrip 15s linear infinite;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 20, 0, 0.9);
+            border-radius: 5px;
+            padding: 30px;
+            margin: 50px auto;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+            border: 1px solid #00ff00;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .glitch-text {
+            position: relative;
+            color: #ff0000;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff0000;
+            animation: glitch 2s infinite;
+        }
+        
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            animation: glitch-top 1s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+            -webkit-clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+        }
+        
+        .glitch-text::after {
+            animation: glitch-bottom 1.5s infinite;
+            clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+            -webkit-clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+        }
+        
+        p {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .warning {
+            color: #ff0000;
+            font-weight: bold;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff0000;
+            margin: 20px 0;
+            text-transform: uppercase;
+            animation: blink 1s infinite;
+        }
+        
+        .link-container {
+            margin: 30px 0;
+        }
+        
+        .monitor-link {
+            display: inline-block;
+            background: linear-gradient(to right, #ff0000, #800000);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            border: 1px solid #ff0000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .monitor-link:hover {
+            background: linear-gradient(to right, #800000, #ff0000);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+            transform: scale(1.05);
+        }
+        
+        .alert-box {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeIn 0.5s;
+        }
+        
+        .alert-content {
+            background: #000;
+            border: 3px solid #ff0000;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+            animation: pulse 2s infinite, shake 0.5s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .alert-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 0, 0, 0.1) 2px,
+                rgba(255, 0, 0, 0.1) 4px
+            );
+            pointer-events: none;
+        }
+        
+        .alert-title {
+            color: #ff0000;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #ff0000;
+            animation: blink 0.5s infinite;
+        }
+        
+        .alert-message {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            color: #00ff00;
+            text-transform: uppercase;
+        }
+        
+        .close-btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: not-allowed;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+        }
+        
+        .close-btn.enabled {
+            cursor: pointer;
+            opacity: 1;
+            animation: blink 1s infinite;
+        }
+        
+        .close-btn.enabled:hover {
+            background: #cc0000;
+        }
+        
+        .scanning-animation {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .scan-bar {
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, #ff0000, transparent);
+            animation: scan 2s linear infinite;
+        }
+        
+        .camera-feed {
+            width: 250px;
+            height: 180px;
+            background: #000;
+            margin: 20px auto;
+            border: 2px solid #ff0000;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .camera-light {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 15px;
+            height: 15px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: blink 0.3s infinite;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        
+        .camera-feed-content {
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                #0a0a0a,
+                #0a0a0a 2px,
+                #111 2px,
+                #111 4px
+            );
+            position: relative;
+        }
+        
+        .face-outline {
+            position: absolute;
+            top: 20%;
+            left: 25%;
+            width: 50%;
+            height: 60%;
+            border: 2px solid #ff0000;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .data-stream {
+            background: #000;
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            text-align: left;
+            height: 120px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .data-line {
+            color: #ff0000;
+            margin-bottom: 5px;
+            animation: dataFlow 10s linear infinite;
+        }
+        
+        .countdown {
+            font-size: 5rem;
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000;
+            margin: 20px 0;
+            animation: blink 1s infinite;
+        }
+        
+        .blocker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 100000;
+            display: none;
+        }
+        
+        .error-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #000;
+            border: 2px solid #ff0000;
+            padding: 20px;
+            z-index: 100001;
+            display: none;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+            text-align: center;
+            animation: shake 0.5s infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 50px rgba(255, 0, 0, 0.9); }
+            100% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes dataFlow {
+            0% { transform: translateY(120px); }
+            100% { transform: translateY(-120px); }
+        }
+        
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes glitch-top {
+            0% { transform: translate(0); color: #ff0000; }
+            10% { transform: translate(-1px, -1px); color: #00ff00; }
+            20% { transform: translate(1px, 1px); color: #0000ff; }
+            30% { transform: translate(0); color: #ff0000; }
+            100% { transform: translate(0); color: #ff0000; }
+        }
+        
+        @keyframes glitch-bottom {
+            0% { transform: translate(0); color: #ff0000; }
+            10% { transform: translate(-1px, -1px); color: #0000ff; }
+            20% { transform: translate(1px, 2px); color: #00ff00; }
+            30% { transform: translate(0); color: #ff0000; }
+            100% { transform: translate(0); color: #ff0000; }
+        }
+        
+        @keyframes bloodDrip {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100px; }
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #006600;
+            text-align: center;
+        }
+        
+        .warning-signs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .warning-sign {
+            background: #220000;
+            border: 1px solid #ff0000;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+            animation: blink 2s infinite;
+        }
+        
+        .warning-sign i {
+            font-size: 2rem;
+            color: #ff0000;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-overlay" id="warningOverlay"></div>
+    <div class="blood-effect" id="bloodEffect"></div>
+    
+    <div class="container">
+        <h1 class="glitch-text" data-text="⚠️ SECURITY VERIFICATION PORTAL ⚠️">⚠️ SECURITY VERIFICATION PORTAL ⚠️</h1>
+        <p>Welcome to the network security verification system. This portal helps ensure your connection is secure and protected from potential threats.</p>
+        
+        <div class="warning">
+            ⚠️ Critical: Your device security status needs immediate verification. Click the link below to run a security scan.
+        </div>
+        
+        <div class="warning-signs">
+            <div class="warning-sign">
+                <i>🔒</i>
+                <div>Firewall Check</div>
+            </div>
+            <div class="warning-sign">
+                <i>🛡️</i>
+                <div>Antivirus Scan</div>
+            </div>
+            <div class="warning-sign">
+                <i>📡</i>
+                <div>Network Analysis</div>
+            </div>
+            <div class="warning-sign">
+                <i>🔍</i>
+                <div>Threat Detection</div>
+            </div>
+        </div>
+        
+        <div class="link-container">
+            <a href="https://tinyurl.com/mvc548n9" class="monitor-link" id="monitorLink">RUN SECURITY SCAN NOW</a>
+        </div>
+        
+        <p class="warning">WARNING: Failure to verify your device may result in permanent network disconnection and data loss.</p>
+    </div>
+    
+    <div class="alert-box" id="alertBox">
+        <div class="alert-content">
+            <h2 class="alert-title">CRITICAL SECURITY BREACH DETECTED</h2>
+            <div class="scanning-animation">
+                <div class="scan-bar"></div>
+            </div>
+            
+            <div class="camera-feed">
+                <div class="camera-light"></div>
+                <div class="camera-feed-content">
+                    <div class="face-outline"></div>
+                </div>
+            </div>
+            
+            <div class="data-stream">
+                <div class="data-line">> Initializing system scan... COMPLETE</div>
+                <div class="data-line">> Bypassing security protocols... SUCCESS</div>
+                <div class="data-line">> Accessing camera feed... ACTIVATED</div>
+                <div class="data-line">> Microphone surveillance... ENABLED</div>
+                <div class="data-line">> Extracting personal data... IN PROGRESS</div>
+                <div class="data-line">> Tracking geolocation... ACTIVE</div>
+                <div class="data-line">> Monitoring keystrokes... RUNNING</div>
+                <div class="data-line">> Establishing remote access... CONNECTED</div>
+                <div class="data-line">> Device compromised... CONFIRMED</div>
+                <div class="data-line">> Data exfiltration... 78% COMPLETE</div>
+            </div>
+            
+            <div class="countdown" id="countdown">10</div>
+            
+            <p class="alert-message">YOUR DEVICE HAS BEEN COMPROMISED AND IS BEING MONITORED</p>
+            <p>All your activities are being recorded. Do not attempt to close this window.</p>
+            <button class="close-btn" id="closeBtn">SYSTEM LOCKED - WAITING...</button>
+        </div>
+    </div>
+    
+    <div class="blocker" id="blocker"></div>
+    
+    <div class="error-popup" id="errorPopup">
+        <h3>SYSTEM ERROR</h3>
+        <p>Cannot terminate process. Device monitoring is active.</p>
+        <button onclick="document.getElementById('errorPopup').style.display = 'none'">OK</button>
+    </div>
+    
+    <div class="footer">
+        This is a simulated security warning for demonstration purposes only.
+    </div>
+
+    <script>
+        let countdownValue = 10;
+        let canClose = false;
+        
+        document.getElementById('monitorLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show warning effects
+            document.getElementById('warningOverlay').style.display = 'block';
+            document.getElementById('bloodEffect').style.display = 'block';
+            
+            // Intense screen shaking
+            document.body.style.animation = 'shake 0.2s infinite';
+            
+            // Show the alert box
+            document.getElementById('alertBox').style.display = 'flex';
+            
+            // Start countdown
+            const countdownElement = document.getElementById('countdown');
+            const countdownInterval = setInterval(() => {
+                countdownValue--;
+                countdownElement.textContent = countdownValue;
+                
+                if (countdownValue <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.textContent = "0";
+                    document.getElementById('closeBtn').textContent = "ACKNOWLEDGE WARNING";
+                    document.getElementById('closeBtn').classList.add('enabled');
+                    canClose = true;
+                }
+            }, 1000);
+            
+            // Prevent closing with blocker
+            document.getElementById('blocker').style.display = 'block';
+            
+            // Prevent right-click
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                document.getElementById('errorPopup').style.display = 'block';
+            });
+            
+            // Prevent F12, Ctrl+Shift+I, etc.
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'C') || (e.ctrlKey && e.key === 'u')) {
+                    e.preventDefault();
+                    document.getElementById('errorPopup').style.display = 'block';
+                }
+                
+                // Prevent escape key
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    document.getElementById('errorPopup').style.display = 'block';
+                }
+            });
+            
+            // Try to prevent tab switching (limited effectiveness in browsers)
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    document.title = "ALERT: DEVICE COMPROMISED - RETURN IMMEDIATELY";
+                }
+            });
+            
+            // Dramatic sound effects
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Alarm sound
+                const alarmOscillator = audioContext.createOscillator();
+                const alarmGain = audioContext.createGain();
+                alarmOscillator.connect(alarmGain);
+                alarmGain.connect(audioContext.destination);
+                
+                alarmOscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                alarmOscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.5);
+                alarmOscillator.type = 'sawtooth';
+                
+                alarmGain.gain.setValueAtTime(0.5, audioContext.currentTime);
+                alarmGain.gain.exponentialRampToValueAtTime(0.1, audioContext.currentTime + 0.5);
+                
+                alarmOscillator.start(audioContext.currentTime);
+                alarmOscillator.stop(audioContext.currentTime + 0.5);
+                
+                // Continuous background sound
+                setTimeout(() => {
+                    const backgroundOscillator = audioContext.createOscillator();
+                    const backgroundGain = audioContext.createGain();
+                    backgroundOscillator.connect(backgroundGain);
+                    backgroundGain.connect(audioContext.destination);
+                    
+                    backgroundOscillator.frequency.setValueAtTime(120, audioContext.currentTime);
+                    backgroundOscillator.type = 'square';
+                    
+                    backgroundGain.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    
+                    backgroundOscillator.start(audioContext.currentTime);
+                    backgroundOscillator.stop(audioContext.currentTime + 10);
+                }, 600);
+            } catch (error) {
+                // Audio not supported
+            }
+        });
+        
+        document.getElementById('closeBtn').addEventListener('click', function() {
+            if (canClose) {
+                document.getElementById('alertBox').style.display = 'none';
+                document.getElementById('blocker').style.display = 'none';
+                document.getElementById('warningOverlay').style.display = 'none';
+                document.getElementById('bloodEffect').style.display = 'none';
+                document.body.style.animation = 'none';
+                
+                // Remove event listeners
+                document.removeEventListener('contextmenu', preventDefault);
+                document.removeEventListener('keydown', preventDefault);
+            } else {
+                this.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 500);
+            }
+        });
+        
+        function preventDefault(e) {
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>
